@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tarun Kumar Dey | Software Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Tarun Kumar Dey — Java & full-stack developer, M.Tech CSE student, and researcher applying graph theory to disaster evacuation modeling. View projects, experience, and research."
+    />
+    <meta
+      name="keywords"
+      content="Tarun Kumar Dey, software developer portfolio, Java developer, full-stack developer, M.Tech CSE, KIIT University, React developer, graph theory research"
+    />
+    <meta name="author" content="Tarun Kumar Dey" />
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="canonical" href="https://tarun12345a.github.io/Tarun_Kumar_Dey_Portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="/Tarun_Kumar_Dey_Portfolio/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tarun Kumar Dey | Software Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Java & full-stack developer, M.Tech CSE student, and researcher in graph-based disaster evacuation modeling."
+    />
+    <meta property="og:image" content="/Tarun_Kumar_Dey_Portfolio/assets/images/og-cover.jpg" />
+    <meta property="og:url" content="https://tarun12345a.github.io/Tarun_Kumar_Dey_Portfolio/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tarun Kumar Dey | Software Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Java & full-stack developer, M.Tech CSE student, and researcher in graph-based disaster evacuation modeling."
+    />
+    <meta name="twitter:image" content="/Tarun_Kumar_Dey_Portfolio/assets/images/og-cover.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevents a flash of the wrong theme on load: this runs synchronously
+         before the page paints, reading the saved preference (or system
+         preference) and setting data-theme immediately — before React even
+         loads. src/hooks/useTheme.js uses the exact same logic afterward,
+         so the two never disagree. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/Tarun_Kumar_Dey_Portfolio/assets/index-DMOm5bSn.js"></script>
+    <link rel="stylesheet" crossorigin href="/Tarun_Kumar_Dey_Portfolio/assets/index-B4K4ZPB5.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
