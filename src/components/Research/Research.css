@@ -1,0 +1,119 @@
+.research-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.research-panel {
+  border: 1px solid var(--amber-dim);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--amber-soft), transparent);
+  padding: 30px;
+  display: grid;
+  /* minmax(0, 1fr) instead of 1fr: prevents the classic CSS Grid overflow
+     bug where a grid item's default min-width:auto forces the track to
+     stay as wide as its longest unbroken content (this was the cause of
+     the badge/text pushing past the viewport on mobile). */
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.research-icon {
+  grid-column: 1 / -1;
+  color: var(--amber);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--amber-dim);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.research-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.research-body {
+  min-width: 0;
+}
+
+.research-panel h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+  max-width: 560px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.research-panel p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+  max-width: 620px;
+  overflow-wrap: break-word;
+}
+
+.research-badge {
+  font-size: 11.5px;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  height: fit-content;
+  max-width: 100%;
+}
+
+.research-meta {
+  display: flex;
+  gap: 12px 18px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+.research-meta span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted-dim);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.research-meta b {
+  color: var(--text);
+  font-weight: 500;
+}
+.research-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--teal);
+}
+.research-link:hover {
+  color: var(--amber);
+}
+
+@media (max-width: 700px) {
+  .research-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px;
+  }
+  .research-badge {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .research-panel {
+    padding: 16px;
+  }
+  .research-panel h3 {
+    font-size: 17px;
+  }
+}

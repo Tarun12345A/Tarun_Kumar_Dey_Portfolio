@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Design tokens
+   Dark theme: an "IDE at night" palette — ink navy + amber highlight + teal
+   accent, echoing the graph/routing theme of the research project.
+   Light theme: same structure, inverted to a clean paper-white surface.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-elevated: #0e1626;
+  --panel: #121b2e;
+  --panel-alt: #16223a;
+  --line: #243252;
+  --line-soft: #1b2740;
+  --text: #e8ecf4;
+  --muted: #8fa0be;
+  --muted-dim: #5d6e90;
+  --amber: #f2a93b;
+  --amber-soft: rgba(242, 169, 59, 0.12);
+  --amber-dim: #8a6a34;
+  --teal: #4fd1c5;
+  --teal-soft: rgba(79, 209, 197, 0.12);
+  --danger: #f16565;
+  --success: #4fd18d;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --maxw: 1180px;
+}
+
+[data-theme="light"] {
+  --bg: #f7f8fb;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel-alt: #f0f2f7;
+  --line: #dfe4ee;
+  --line-soft: #e9ecf3;
+  --text: #101828;
+  --muted: #4d5a76;
+  --muted-dim: #8592ac;
+  --amber: #c9791a;
+  --amber-soft: rgba(201, 121, 26, 0.09);
+  --amber-dim: #d9a55c;
+  --teal: #128f83;
+  --teal-soft: rgba(18, 143, 131, 0.09);
+  --danger: #c8433f;
+  --success: #128f5f;
+  --shadow: 0 12px 30px rgba(20, 30, 60, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Defensive CSS Grid/Flexbox fix, applied site-wide: grid and flex items
+   default to min-width:auto, which can force a track (and the whole page)
+   to stay as wide as the longest unbroken word/string inside it. This is
+   the #1 cause of "text overflowing the viewport on mobile" bugs. */
+.about-grid,
+.about-grid > *,
+.contact-grid,
+.contact-grid > *,
+.skills-grid > *,
+.proj-grid > *,
+.cert-grid > *,
+.tl-item,
+.ach-row,
+.fact-row,
+.hero-inner > * {
+  min-width: 0;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+/* Visible, high-contrast focus ring for keyboard navigation (accessibility). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 1000;
+  background: var(--amber);
+  color: #1a1300;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--amber);
+  color: #1a1300;
+}
+
+/* ==========================================================================
+   Layout primitives
+   ========================================================================== */
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+section {
+  scroll-margin-top: 84px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Shared: section heading, buttons, tags, cards
+   ========================================================================== */
+
+.sec-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sec-label::before {
+  content: "$";
+  color: var(--muted-dim);
+}
+
+.sec-title {
+  font-size: 28px;
+  margin-bottom: 34px;
+}
+
+.btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  padding: 12px 20px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+  background: transparent;
+  color: var(--text);
+}
+.btn svg {
+  width: 15px;
+  height: 15px;
+}
+.btn-primary {
+  background: var(--amber);
+  color: #1a1300;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  background: var(--panel);
+}
+.btn-ghost:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-2px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 35%, transparent);
+  padding: 4px 9px;
+  border-radius: 5px;
+  display: inline-block;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+/* ==========================================================================
+   Shared timeline (used by Education and Experience sections)
+   ========================================================================== */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 34px 28px;
+  border-left: 1px solid var(--line);
+}
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--amber);
+}
+.tl-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.tl-role {
+  font-size: 16.5px;
+  font-weight: 600;
+  font-family: "Space Grotesk", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tl-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.tl-org {
+  color: var(--teal);
+  font-size: 13.5px;
+  margin-left: 8px;
+}
+.tl-date {
+  font-size: 12px;
+  color: var(--muted-dim);
+  white-space: nowrap;
+}
+.tl-cgpa {
+  font-size: 12.5px;
+  color: var(--muted-dim);
+  margin-bottom: 6px;
+}
+.tl-desc {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 640px;
+}
+.tl-item ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.tl-item li {
+  color: var(--muted);
+  font-size: 14px;
+  padding-left: 16px;
+  position: relative;
+}
+.tl-item li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--amber);
+}
+.tl-tech-row {
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   Scroll reveal
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive helpers
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .sec-title {
+    font-size: 24px;
+  }
+}

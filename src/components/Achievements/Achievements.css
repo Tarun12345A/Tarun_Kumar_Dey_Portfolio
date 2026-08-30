@@ -1,0 +1,50 @@
+.ach-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.ach-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+.ach-row:last-child {
+  border-bottom: none;
+}
+.ach-icon {
+  color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ach-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.ach-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ach-title {
+  font-size: 14.5px;
+  color: var(--text);
+  font-weight: 500;
+}
+.ach-sub {
+  font-size: 12.5px;
+  color: var(--muted-dim);
+}
+.ach-link {
+  font-size: 12px;
+  color: var(--teal);
+  margin-top: 2px;
+}
+.ach-link:hover {
+  color: var(--amber);
+}
